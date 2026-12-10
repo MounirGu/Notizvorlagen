@@ -122,6 +122,9 @@ return `${date}, ${time}`;
 
 function updateTemplates(){
 
+// Uhrzeit jede Sekunde aktualisieren
+setInterval(updateTemplates, 1000);
+
 const vorname=document.getElementById('vorname').value;
 const nachname=document.getElementById('nachname').value;
 
