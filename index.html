@@ -1,1 +1,163 @@
-https://mounirgu.github.io/Notizvorlagen/
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Notizvorlagen</title>
+
+<style>
+body{
+font-family:Arial,sans-serif;
+background:#f4f6f9;
+padding:30px;
+}
+
+h1{
+margin-bottom:20px;
+}
+
+input{
+padding:10px;
+width:250px;
+margin:10px 10px 20px 0;
+border:1px solid #ccc;
+border-radius:5px;
+}
+
+.cards{
+display:flex;
+flex-wrap:wrap;
+gap:20px;
+}
+
+.card{
+background:white;
+border-radius:10px;
+padding:20px;
+width:320px;
+box-shadow:0 2px 10px rgba(0,0,0,0.1);
+}
+
+.card h3{
+margin-top:0;
+}
+
+.template{
+min-height:170px;
+white-space:pre-line;
+}
+
+button{
+background:#1570ef;
+color:white;
+border:none;
+padding:10px 15px;
+border-radius:5px;
+cursor:pointer;
+margin-top:15px;
+}
+
+button:hover{
+background:#0d5fd3;
+}
+</style>
+</head>
+
+<body>
+
+<h1>📝 Notizvorlagen</h1>
+
+<input id="vorname" placeholder="Vorname">
+<input id="nachname" placeholder="Nachname">
+
+<div class="cards">
+
+<div class="card">
+<h3>❌ Nicht erreicht</h3>
+<div class="template" id="t1"></div>
+<button onclick="copyTemplate('t1')">Copy</button>
+</div>
+
+<div class="card">
+<h3>📞 Rückruf vereinbart</h3>
+<div class="template" id="t2"></div>
+<button onclick="copyTemplate('t2')">Copy</button>
+</div>
+
+<div class="card">
+<h3>🚫 Storno</h3>
+<div class="template" id="t3"></div>
+<button onclick="copyTemplate('t3')">Copy</button>
+</div>
+
+<div class="card">
+<h3>🗒️ Interne Notiz</h3>
+<div class="template" id="t4"></div>
+<button onclick="copyTemplate('t4')">Copy</button>
+</div>
+
+</div>
+
+<script>
+
+function currentDateTime() {
+const now = new Date();
+
+const date = now.toLocaleDateString('de-DE');
+const time = now.toLocaleTimeString('de-DE',{
+hour:'2-digit',
+minute:'2-digit'
+});
+
+return `${date}, ${time}`;
+}
+
+function updateTemplates(){
+
+const vorname=document.getElementById('vorname').value;
+const nachname=document.getElementById('nachname').value;
+
+document.getElementById('t1').textContent=
+`${vorname} ${nachname} ${currentDateTime()}
+❌ Nicht erreicht`;
+
+document.getElementById('t2').textContent=
+`${vorname} ${nachname} ${currentDateTime()}
+📞 Rückruf vereinbart`;
+
+document.getElementById('t3').textContent=
+`${vorname} ${nachname} ${currentDateTime()}
+
+🚫 Storno
+
+Grund:
+`;
+
+document.getElementById('t4').textContent=
+`${vorname} ${nachname} ${currentDateTime()}
+
+🗒️ Interne Notiz
+
+Thema:
+Ergebnis:
+Nächster Schritt:
+`;
+}
+
+function copyTemplate(id){
+const text=document.getElementById(id).textContent;
+
+navigator.clipboard.writeText(text);
+
+alert('Text kopiert');
+}
+
+document.getElementById('vorname').addEventListener('input',updateTemplates);
+document.getElementById('nachname').addEventListener('input',updateTemplates);
+
+updateTemplates();
+
+</script>
+
+</body>
+</html>
