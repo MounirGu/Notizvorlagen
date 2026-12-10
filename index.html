@@ -1,0 +1,22 @@
+function copyText() {
+
+    const vorname = document.getElementById('firstName').value;
+    const nachname = document.getElementById('lastName').value;
+
+    const now = new Date();
+
+    const datum = now.toLocaleDateString('de-DE');
+    const uhrzeit = now.toLocaleTimeString('de-DE', {
+        hour: '2-digit',
+        minute: '2-digit'
+    });
+
+    const text =
+`${vorname} ${nachname} ${datum}, ${uhrzeit}
+
+❌ Nicht erreicht`;
+
+    navigator.clipboard.writeText(text);
+
+    alert("Kopiert!");
+}
