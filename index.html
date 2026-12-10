@@ -79,13 +79,13 @@ background:#0d5fd3;
 </div>
 
 <div class="card">
-<h3>📞 Rückruf vereinbart</h3>
+<h3>⛔Will nicht mehr angerufen werden</h3>
 <div class="template" id="t2"></div>
 <button onclick="copyTemplate('t2')">Copy</button>
 </div>
 
 <div class="card">
-<h3>🚫 Storno</h3>
+<h3>⛔Hat sich anderweitig entschieden</h3>
 <div class="template" id="t3"></div>
 <button onclick="copyTemplate('t3')">Copy</button>
 </div>
@@ -123,12 +123,12 @@ document.getElementById('t1').textContent=
 
 document.getElementById('t2').textContent=
 `${vorname} ${nachname} ${currentDateTime()}
-📞 Rückruf vereinbart`;
+⛔Will nicht mehr angerufen werden`;
 
 document.getElementById('t3').textContent=
 `${vorname} ${nachname} ${currentDateTime()}
 
-🚫 Storno
+⛔Hat sich anderweitig entschieden
 
 Grund:
 `;
