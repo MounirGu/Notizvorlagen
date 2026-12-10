@@ -109,21 +109,15 @@ background:#0d5fd3;
 function currentDateTime() {
 const now = new Date();
 
-    const date = now.toLocaleDateString('de-DE');
-    const time = now.toLocaleTimeString('de-DE', {
-        hour: '2-digit',
-        minute: '2-digit'
-    });
+setInterval(updateTemplates, 1000);
 
-    const text =
-`${vorname} ${nachname}
-${date}, ${time}
+const date = now.toLocaleDateString('de-DE');
+const time = now.toLocaleTimeString('de-DE',{
+hour:'2-digit',
+minute:'2-digit'
+});
 
-${comment}`;
-
-    navigator.clipboard.writeText(text);
-
-    alert('Text kopiert');
+return `${date}, ${time}`;
 }
 
 function updateTemplates(){
