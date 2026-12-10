@@ -80,25 +80,25 @@ background:#0d5fd3;
 
   <div class="card">
 <h3>❌ Sehr oft nicht erreichbar</h3>
-<div class="template" id="t1"></div>
+<div class="template" id="t2"></div>
 <button onclick="copyTemplate('t1')">Copy</button>
 </div>
 
 <div class="card">
 <h3>⛔Will nicht mehr angerufen werden</h3>
-<div class="template" id="t2"></div>
+<div class="template" id="t3"></div>
 <button onclick="copyTemplate('t2')">Copy</button>
 </div>
 
 <div class="card">
 <h3>⛔Hat sich anderweitig entschieden</h3>
-<div class="template" id="t3"></div>
+<div class="template" id="t4"></div>
 <button onclick="copyTemplate('t3')">Copy</button>
 </div>
 
 <div class="card">
 <h3>🗒️ Interne Notiz</h3>
-<div class="template" id="t4"></div>
+<div class="template" id="t5"></div>
 <button onclick="copyTemplate('t4')">Copy</button>
 </div>
 
@@ -127,11 +127,15 @@ document.getElementById('t1').textContent=
 `${vorname} ${nachname} ${currentDateTime()}
 ❌ Nicht erreicht`;
 
-document.getElementById('t2').textContent=
+  document.getElementById('t2').textContent=
+`${vorname} ${nachname} ${currentDateTime()}
+⛔Sehr oft nicht erreichbar`;
+  
+document.getElementById('t3').textContent=
 `${vorname} ${nachname} ${currentDateTime()}
 ⛔Will nicht mehr angerufen werden`;
 
-document.getElementById('t3').textContent=
+document.getElementById('t4').textContent=
 `${vorname} ${nachname} ${currentDateTime()}
 
 ⛔Hat sich anderweitig entschieden
@@ -139,10 +143,10 @@ document.getElementById('t3').textContent=
 Grund:
 `;
 
-document.getElementById('t4').textContent=
+document.getElementById('t5').textContent=
 `${vorname} ${nachname} ${currentDateTime()}
 
-🗒️ Interne Notiz
+ℹ️Notiz
 
 Thema:
 Ergebnis:
