@@ -123,25 +123,25 @@ function updateTemplates(){
 const vorname=document.getElementById('vorname').value;
 const nachname=document.getElementById('nachname').value;
 
-document.getElementById('t1').textContent=
+document.getElementById('t1').innerHTML =
 `${vorname} ${nachname} ${currentDateTime()} ❌ Nicht erreicht`;
 
-  document.getElementById('t2').textContent=
+  document.getElementById('t2').innerHTML =
 `${vorname} ${nachname} ${currentDateTime()} 
-<h3> ⛔Sehr oft nicht erreichbar </h3>`;
+<strong> ⛔Sehr oft nicht erreichbar </strong>`;
   
-document.getElementById('t3').textContent=
+document.getElementById('t3').innerHTML =
 `${vorname} ${nachname} ${currentDateTime()}
-<h3>⛔Will nicht mehr angerufen werden </h3>`;
+<strong> ⛔Will nicht mehr angerufen werden </strong>`;
 
-document.getElementById('t4').textContent=
+document.getElementById('t4').innerHTML =
 `${vorname} ${nachname} ${currentDateTime()}
-<h3>⛔Hat sich anderweitig entschieden</h3>`;
+<strong>⛔Hat sich anderweitig entschieden </strong>`;
 
-document.getElementById('t5').textContent=
+document.getElementById('t5').innerHTML =
 `${vorname} ${nachname} ${currentDateTime()}
 
-<h3> ℹ️Notiz:</h3>`;
+<strong> ℹ️Notiz: </strong>`;
 }
 
 function copyTemplate(id){
