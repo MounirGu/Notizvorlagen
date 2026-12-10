@@ -144,22 +144,10 @@ document.getElementById('t5').innerHTML =
 <strong> ℹ️Notiz: </strong>`;
 }
 
-function copyTemplate(id) {
-
-    const element = document.getElementById(id);
-
-    await navigator.clipboard.write([
-        new ClipboardItem({
-            "text/html": new Blob(
-                [element.innerHTML],
-                { type: "text/html" }
-            ),
-            "text/plain": new Blob(
-                [element.innerText],
-                { type: "text/plain" }
-            )
-        })
-    ]);
+function copyTemplate(id){
+    const text = document.getElementById(id).innerText;
+    navigator.clipboard.writeText(text);
+}
 
 document.getElementById('vorname').addEventListener('input',updateTemplates);
 document.getElementById('nachname').addEventListener('input',updateTemplates);
