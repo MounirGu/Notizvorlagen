@@ -124,11 +124,10 @@ const vorname=document.getElementById('vorname').value;
 const nachname=document.getElementById('nachname').value;
 
 document.getElementById('t1').textContent=
-`${vorname} ${nachname} ❌ Nicht erreicht ${currentDateTime()}
-`;
+`${vorname} ${nachname} ${currentDateTime()} ❌ Nicht erreicht`;
 
   document.getElementById('t2').textContent=
-`${vorname} ${nachname} ${currentDateTime()}
+`${vorname} ${nachname} ${currentDateTime()} 
 ⛔Sehr oft nicht erreichbar`;
   
 document.getElementById('t3').textContent=
@@ -137,7 +136,6 @@ document.getElementById('t3').textContent=
 
 document.getElementById('t4').textContent=
 `${vorname} ${nachname} ${currentDateTime()}
-
 ⛔Hat sich anderweitig entschieden
 
 Grund:
