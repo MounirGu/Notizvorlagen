@@ -162,9 +162,7 @@ function copyTemplate(id){
         .pop();
 
     const text =
-`${vorname} ${nachname}
-${date}, ${time}
-
+`${vorname} ${nachname} ${date}, ${time}
 ${comment}`;
 
     navigator.clipboard.writeText(text)
