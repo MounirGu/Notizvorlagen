@@ -144,11 +144,32 @@ document.getElementById('t5').innerHTML =
 }
 
 function copyTemplate(id){
- const text = document.getElementById(id).innerText;
 
- navigator.clipboard.writeText(text)
-   .then(() => alert('Text kopiert'))
-   .catch(err => console.error(err));
+    const vorname = document.getElementById('vorname').value;
+    const nachname = document.getElementById('nachname').value;
+
+    const now = new Date();
+
+    const date = now.toLocaleDateString('de-DE');
+    const time = now.toLocaleTimeString('de-DE', {
+        hour: '2-digit',
+        minute: '2-digit'
+    });
+
+    const comment = document.getElementById(id)
+        .innerText
+        .split('\n')
+        .pop();
+
+    const text =
+`${vorname} ${nachname}
+${date}, ${time}
+
+${comment}`;
+
+    navigator.clipboard.writeText(text)
+        .then(() => alert('Text kopiert'))
+        .catch(err => console.error(err));
 }
 
 document.getElementById('vorname').addEventListener('input',updateTemplates);
