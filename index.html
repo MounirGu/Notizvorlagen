@@ -151,6 +151,8 @@ document.getElementById('t5').innerHTML =
 function copyTemplate(id){
     const text = document.getElementById(id).innerText;
     navigator.clipboard.writeText(text);
+   .then(() => console.log("Kopiert"))
+     .catch(err => console.error(err));
 }
 
 document.getElementById('vorname').addEventListener('input',updateTemplates);
