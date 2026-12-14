@@ -143,35 +143,29 @@ document.getElementById('t5').innerHTML =
 <strong> ℹ️Notiz: </strong>`;
 }
 
-function copyTemplate(id){
+function copyTemplate(id) {
 
-    const vorname = document.getElementById('vorname').value;
-    const nachname = document.getElementById('nachname').value;
+    // Zeitstempel beim Kopieren aktualisieren
+    updateTemplates();
 
-    const now = new Date();
+    const element = document.getElementById(id);
+    if (!element) return;
 
-    const date = now.toLocaleDateString('de-DE');
-    const time = now.toLocaleTimeString('de-DE', {
-        hour: '2-digit',
-        minute: '2-digit'
-    });
+    let text = element.innerText;
 
-    const comment = document.getElementById(id)
-        .innerText
-        .split('\n')
-        .pop();
+    // Ausnahme: Nur "Nicht erreicht" auf einer Zeile
+    if (id === 't1') {
+        const vorname = document.getElementById('vorname').value.trim();
+        const nachname = document.getElementById('nachname').value.trim();
+        const timestamp = currentDateTime();
 
-    const text =
-`${vorname} ${nachname} ${date}, ${time}
-${comment}`;
-
-  // Ausnahme: Nicht erreicht auf einer Zeile
-if (id === 't1') {
-    text = `${vorname} ${nachname} ${timestamp} ❌ Nicht erreicht`;
-}
+        text = `${vorname} ${nachname} ${timestamp} ❌ Nicht erreicht`
+            .replace(/\s+/g, ' ')
+            .trim();
+    }
 
     navigator.clipboard.writeText(text)
-        .catch(err => console.error(err));
+        .catch(err => console.error('Kopieren fehlgeschlagen:', err));
 }
 
 document.getElementById('vorname').addEventListener('input',updateTemplates);
