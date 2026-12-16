@@ -147,27 +147,34 @@ document.getElementById('t5').innerHTML =
 
 async function copyTemplate(id) {
 
-    // Zeitstempel beim Kopieren aktualisieren
+    // Aktuelle Uhrzeit beim Kopieren
     updateTemplates();
 
     const element = document.getElementById(id);
     if (!element) return;
 
-    let html = element.innerHTML;
-    let text = element.innerText;
+    const vorname = document.getElementById('vorname').value.trim();
+    const nachname = document.getElementById('nachname').value.trim();
+    const timestamp = currentDateTime();
 
-    // Ausnahme: Nicht erreicht bleibt auf einer Zeile
+    const name = `${vorname} ${nachname}`.trim();
+    const prefix = name ? `${name} ` : '';
+
+    let text;
+    let html;
+
     if (id === 't1') {
-        const vorname = document.getElementById('vorname').value.trim();
-        const nachname = document.getElementById('nachname').value.trim();
-        const timestamp = currentDateTime();
 
-        text = `${vorname} ${nachname} ${timestamp} ❌ Nicht erreicht`
-            .replace(/\s+/g, ' ')
-            .trim();
-
-        // Nicht erreicht bleibt ohne Bold
+        // NUR Nicht erreicht: Alles auf einer Zeile
+        text = `${prefix}${timestamp} ❌ Nicht erreicht`;
         html = text;
+
+    } else {
+
+        // Alle anderen Vorlagen behalten ihre Formatierung
+        text = element.innerText;
+        html = element.innerHTML;
+
     }
 
     try {
@@ -183,14 +190,14 @@ async function copyTemplate(id) {
                 )
             })
         ]);
-    } catch (err) {
-        console.error("Kopieren fehlgeschlagen:", err);
 
-        // Fallback: Kopieren ohne Formatierung
+    } catch (err) {
+        console.error("Rich-Text-Kopieren fehlgeschlagen:", err);
+
         try {
             await navigator.clipboard.writeText(text);
-        } catch (fallbackError) {
-            console.error("Auch einfaches Kopieren fehlgeschlagen:", fallbackError);
+        } catch (error) {
+            console.error("Kopieren fehlgeschlagen:", error);
         }
     }
 }
