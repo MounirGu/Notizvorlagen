@@ -180,12 +180,9 @@ async function copyTemplate(id) {
     } else {
 
         // Alle anderen: Kommentar in neuer Zeile und fett
-        text = `${kopfzeile}\n\n${kommentar}`;
+  text = `${kopfzeile}\n${kommentar}`;
 
-        html = `
-            <div>${kopfzeile}</div><br>
-            <div><strong>${kommentar}</strong></div>
-        `;
+html = `<div>${kopfzeile}<br><strong>${kommentar}</strong></div>`;
     }
 
     try {
