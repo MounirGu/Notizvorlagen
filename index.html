@@ -145,7 +145,7 @@ document.getElementById('t5').innerHTML =
 <strong> ℹ️Notiz: </strong>`;
 }
 
-function copyTemplate(id) {
+async function copyTemplate(id) {
 
     // Zeitstempel beim Kopieren aktualisieren
     updateTemplates();
@@ -153,9 +153,10 @@ function copyTemplate(id) {
     const element = document.getElementById(id);
     if (!element) return;
 
+    let html = element.innerHTML;
     let text = element.innerText;
 
-    // Ausnahme: Nur "Nicht erreicht" auf einer Zeile
+    // Ausnahme: Nicht erreicht bleibt auf einer Zeile
     if (id === 't1') {
         const vorname = document.getElementById('vorname').value.trim();
         const nachname = document.getElementById('nachname').value.trim();
@@ -164,10 +165,34 @@ function copyTemplate(id) {
         text = `${vorname} ${nachname} ${timestamp} ❌ Nicht erreicht`
             .replace(/\s+/g, ' ')
             .trim();
+
+        // Nicht erreicht bleibt ohne Bold
+        html = text;
     }
 
-    navigator.clipboard.writeText(text)
-        .catch(err => console.error('Kopieren fehlgeschlagen:', err));
+    try {
+        await navigator.clipboard.write([
+            new ClipboardItem({
+                "text/html": new Blob(
+                    [html],
+                    { type: "text/html" }
+                ),
+                "text/plain": new Blob(
+                    [text],
+                    { type: "text/plain" }
+                )
+            })
+        ]);
+    } catch (err) {
+        console.error("Kopieren fehlgeschlagen:", err);
+
+        // Fallback: Kopieren ohne Formatierung
+        try {
+            await navigator.clipboard.writeText(text);
+        } catch (fallbackError) {
+            console.error("Auch einfaches Kopieren fehlgeschlagen:", fallbackError);
+        }
+    }
 }
 
 document.getElementById('vorname').addEventListener('input',updateTemplates);
