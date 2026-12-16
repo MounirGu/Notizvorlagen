@@ -147,34 +147,46 @@ document.getElementById('t5').innerHTML =
 
 async function copyTemplate(id) {
 
-    // Aktuelle Uhrzeit beim Kopieren
-    updateTemplates();
-
     const element = document.getElementById(id);
     if (!element) return;
 
     const vorname = document.getElementById('vorname').value.trim();
     const nachname = document.getElementById('nachname').value.trim();
+    const name = `${vorname} ${nachname}`.trim();
     const timestamp = currentDateTime();
 
-    const name = `${vorname} ${nachname}`.trim();
-    const prefix = name ? `${name} ` : '';
+    const kommentare = {
+        t1: '❌ Nicht erreicht',
+        t2: '⛔ Sehr oft nicht erreichbar',
+        t3: '⛔ Will nicht mehr angerufen werden',
+        t4: '⛔ Hat sich anderweitig entschieden',
+        t5: 'ℹ️ Notiz:'
+    };
+
+    const kommentar = kommentare[id];
+    if (!kommentar) return;
+
+    const kopfzeile = `${name} ${timestamp}`.trim();
 
     let text;
     let html;
 
     if (id === 't1') {
 
-        // NUR Nicht erreicht: Alles auf einer Zeile
-        text = `${prefix}${timestamp} ❌ Nicht erreicht`;
+        // Ausnahme: Alles auf EINER Zeile, nicht fett
+        text = `${kopfzeile} ${kommentar}`;
         html = text;
 
     } else {
 
-        // Alle anderen Vorlagen behalten ihre Formatierung
-        text = element.innerText;
-        html = element.innerHTML;
+        // Alle anderen: Kommentar in neuer Zeile und fett
+        text = `${kopfzeile}\n\n${kommentar}`;
 
+        html = `
+            <div>${kopfzeile}</div>
+            <br>
+            <div><strong>${kommentar}</strong></div>
+        `;
     }
 
     try {
@@ -190,10 +202,7 @@ async function copyTemplate(id) {
                 )
             })
         ]);
-
     } catch (err) {
-        console.error("Rich-Text-Kopieren fehlgeschlagen:", err);
-
         try {
             await navigator.clipboard.writeText(text);
         } catch (error) {
