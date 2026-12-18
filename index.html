@@ -101,8 +101,8 @@ background:#0d5fd3;
     <img src="Designer.png" alt="Logo" class="logo">
 </div>
 
-<input id="vorname" placeholder="Vorname">
-<input id="nachname" placeholder="Nachname">
+<input id="Name" placeholder="Abteilung">
+<input id="Name" placeholder="Abteilung">
 
 <div class="cards">
 
@@ -154,26 +154,26 @@ return `${date}, ${time}`;
 
 function updateTemplates(){
 
-const vorname=document.getElementById('vorname').value;
-const nachname=document.getElementById('nachname').value;
+const Name=document.getElementById('Name').value;
+const Abteilung=document.getElementById('Abteilung').value;
 
 document.getElementById('t1').innerHTML =
-`${vorname} ${nachname}<br>${currentDateTime()}<br><br><span style="font-weight:bold; white-space:nowrap;">❌ Nicht erreicht</span>`;
+`${Name} ${Abteilung}<br>${currentDateTime()}<br><br><span style="font-weight:bold; white-space:nowrap;">❌ Nicht erreicht</span>`;
 
   document.getElementById('t2').innerHTML =
-`${vorname} ${nachname} ${currentDateTime()} 
+`${Name} ${Abteilung} ${currentDateTime()} 
 <strong> ⛔Mehrfach nicht erreichbar </strong>`;
   
 document.getElementById('t3').innerHTML =
-`${vorname} ${nachname} ${currentDateTime()}
+`${Name} ${Abteilung} ${currentDateTime()}
 <strong> ⛔Will nicht mehr angerufen werden </strong>`;
 
 document.getElementById('t4').innerHTML =
-`${vorname} ${nachname} ${currentDateTime()}
+`${Name} ${Abteilung} ${currentDateTime()}
 <strong>⛔Hat sich anderweitig entschieden </strong>`;
 
 document.getElementById('t5').innerHTML =
-`${vorname} ${nachname} ${currentDateTime()}
+`${Name} ${Abteilung} ${currentDateTime()}
 <strong> ℹ️Notiz: </strong>`;
 }
 
@@ -182,9 +182,9 @@ async function copyTemplate(id) {
     const element = document.getElementById(id);
     if (!element) return;
 
-    const vorname = document.getElementById('vorname').value.trim();
-    const nachname = document.getElementById('nachname').value.trim();
-    const name = `${vorname} ${nachname}`.trim();
+    const Name = document.getElementById('Name').value.trim();
+    const Abteilung = document.getElementById('Abteilung').value.trim();
+    const name = `${Name} ${Abteilung}`.trim();
     const timestamp = currentDateTime();
 
     const kommentare = {
@@ -239,8 +239,8 @@ html = `<div>${kopfzeile}<br><strong>${kommentar}</strong></div>`;
     }
 }
 
-document.getElementById('vorname').addEventListener('input',updateTemplates);
-document.getElementById('nachname').addEventListener('input',updateTemplates);
+document.getElementById('Name').addEventListener('input',updateTemplates);
+document.getElementById('Abteilung').addEventListener('input',updateTemplates);
 
 updateTemplates();
 
