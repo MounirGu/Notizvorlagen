@@ -43,6 +43,26 @@ box-shadow:0 2px 10px rgba(0,0,0,0.1);
 .card h3{
 margin-top:0;
 }
+    
+/* Logo oben rechts */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    margin-bottom: 30px;
+}
+
+.logo {
+    max-height: 3cm;
+    width: auto;
+    max-width: 100%;
+    object-fit: contain;
+}
+
+.header h1 {
+    margin: 0;
+}
 
 .template{
 min-height:170px;
@@ -71,13 +91,6 @@ background:#0d5fd3;
     <h1>📝 Notizvorlagen</h1>
     <img src="Designer.png" alt="Logo" class="logo">
 </div>
-
-.logo {
-    max-height: 3cm;
-    width: auto;
-    max-width: 100%;
-    object-fit: contain;
-}
 
 <input id="vorname" placeholder="Vorname">
 <input id="nachname" placeholder="Nachname">
