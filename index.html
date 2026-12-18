@@ -46,21 +46,27 @@ margin-top:0;
     
 /* Logo oben rechts */
 .header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+    position: relative;
     width: 100%;
     margin-bottom: 30px;
 }
 
 .logo {
-    max-height: 3cm;
+    position: absolute;
+    top: -20px;
+    right: 0;
+    height: 4cm;
     width: auto;
-    max-width: 100%;
+    max-width: 35%;
     object-fit: contain;
+    opacity: 0.25;
+    pointer-events: none;
+    z-index: 0;
 }
 
 .header h1 {
+    position: relative;
+    z-index: 1;
     margin: 0;
 }
 
